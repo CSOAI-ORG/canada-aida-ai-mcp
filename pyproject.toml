@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "canada-aida-ai-mcp"
-version = "1.0.14"
+version = "1.0.15"
 readme = "README.md"
 description = "Canada Aida Ai automation via MCP. Includes classify ai system, impact assessment, compliance check. By MEOK AI Labs."
 license = {file = "LICENSE"}
@@ -28,6 +28,7 @@ packages = ["."]
 only-include = ["server.py", "auth_middleware.py"]
 
 [project.scripts]
+canada-aida-ai-mcp = "server:main"
 canada_aida_ai_mcp = "server:main"
 
 [tool.pytest.ini_options]
