@@ -10,7 +10,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'canada_aida_ai_mcp/server.py'
+      - 'canada_aida_ai_mcp/**'
+      - 'pyproject.toml'
 
 permissions: {}
 
@@ -26,18 +27,17 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install "mcp<2" pydantic httpx
+        run: python -m pip install .
 
       - name: Syntax check
         run: python -m py_compile canada_aida_ai_mcp/server.py
 
       - name: Import test
         run: |
-          python -c "
-          import importlib.util, sys
-          spec = importlib.util.spec_from_file_location('server', 'canada_aida_ai_mcp/server.py')
-          mod = importlib.util.module_from_spec(spec)
-          spec.loader.exec_module(mod)
+          python -I -c "
+          import importlib
+          mod = importlib.import_module('canada_aida_ai_mcp.server')
+          assert callable(mod.main)
           print('IMPORT: PASS')
           tools = [n for n in dir(mod) if not n.startswith('_') and callable(getattr(mod, n, None))]
           print(f'Functions found: {len(tools)}')
